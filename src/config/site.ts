@@ -40,12 +40,13 @@ export const site = {
 
 /**
  * The header tabs, in order. Home is hidden on phones, where the logo does its job.
- * Writing is curated long-form (`kind: research`); Blog is everything else.
+ * Exhibits are standalone interactive pages; Blog is the posts. Writing (`kind: research`)
+ * still builds and is linked from Home, but has no tab.
  */
 export const nav: readonly NavItem[] = [
   { label: 'Home', path: '/', icon: 'house' },
   { label: 'Work', path: '/projects', icon: 'briefcase' },
-  { label: 'Writing', path: '/writing', icon: 'notebook-pen' },
+  { label: 'Exhibits', path: '/exhibits', icon: 'presentation' },
   { label: 'Blog', path: '/blog', icon: 'newspaper' },
   { label: 'Contact', path: '/contact', icon: 'mail' },
 ];

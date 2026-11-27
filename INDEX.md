@@ -58,6 +58,8 @@ open that file, then read that folder's `AGENTS.md`.
 | Edit the projects grid page                           | `src/pages/projects/index.astro`                                                              |
 | Edit a project detail page                            | `src/pages/projects/[slug].astro`                                                             |
 | Edit the Writing index                                | `src/pages/writing/index.astro`                                                               |
+| Add an exhibit (a standalone HTML page or artifact)   | `public/exhibits/<id>.html` + an entry in `src/content/exhibits.json`                         |
+| Edit the Exhibits index                               | `src/pages/exhibits/index.astro`                                                              |
 | Change which posts get a Writing page                 | `src/pages/writing/[slug].astro`                                                              |
 | Edit the Blog index                                   | `src/pages/blog/index.astro`                                                                  |
 | Change which posts get a Blog page                    | `src/pages/blog/[slug].astro`                                                                 |

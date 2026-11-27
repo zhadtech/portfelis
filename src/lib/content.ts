@@ -15,6 +15,7 @@ import { getCollection, type CollectionEntry, type CollectionKey } from 'astro:c
 
 export type Post = CollectionEntry<'blog' | 'blogSample'>;
 export type Project = CollectionEntry<'projects' | 'projectSample'>;
+export type Exhibit = CollectionEntry<'exhibits'>;
 
 export interface Tag {
   /** The label as written in frontmatter. */
@@ -162,4 +163,17 @@ export async function usingSamples(): Promise<boolean> {
   if (forceSamples) return true;
   const [posts, projects] = await Promise.all([safely('blog'), safely('projects')]);
   return posts.length === 0 || projects.length === 0;
+}
+
+/**
+ * Exhibits: standalone HTML pages (often Claude artifacts) committed under
+ * `public/exhibits/`. Public by nature, so there is no private mount and no sample swap.
+ */
+export async function getExhibits(): Promise<Exhibit[]> {
+  return visible(await safely('exhibits')).sort(byNewest);
+}
+
+/** App-relative URL of an exhibit's page. Pass the result through `href()`. */
+export function exhibitPath(exhibit: Exhibit): string {
+  return `/exhibits/${exhibit.id}.html`;
 }

@@ -423,6 +423,14 @@ deinit`) reproduces the fresh-clone state exactly and is the honest test;
 - **2026-11-04** — A public contact email lives in repository variable `PUBLIC_CONTACT_EMAIL`, read in `site.ts` and shown as a `mailto:` link in the Elsewhere card on `/contact`. It is a forwarding alias, not a personal address, so it can be switched off if spam starts; the form key route stays available.
 - **2026-11-05** — The Ginga Sengoku Gunyuuden Rai patch is served from `public/ginga-sengoku-gunyuuden-rai.bps`, the one piece of real content in this repo. The owner chose to share it; the projects repo is private and the site emits only a page's Markdown and images, so a link from the page to a file there would 404. It is a patch only, no ROM.
 
+- **2026-11-27** — New **Exhibits** tab replaces Writing in the nav. Exhibits are standalone
+  HTML pages (Claude artifacts and similar) in `public/exhibits/`, catalogued in
+  `src/content/exhibits.json` and listed by `src/pages/exhibits/index.astro`. They sit in
+  `public/` so they ship byte-for-byte with their own design and scripts, which is the whole
+  point of an artifact; this is the one exception to the no-runtime-JS and one-hue rules.
+  Writing still builds and Home still links it; only the tab is gone. First exhibit: "Three
+  agent factories", rewritten to be about the frameworks rather than the owner.
+
 ## Open questions
 
 None outstanding.

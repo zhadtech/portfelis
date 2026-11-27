@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import PillLink from '../../components/PillLink.astro';
+import FormattedDate from '../../components/FormattedDate.astro';
+import Icon from '../../components/Icon.astro';
+import { href } from '../../lib/paths';
+import { exhibitPath, getExhibits } from '../../lib/content';
+
+const exhibits = await getExhibits();
+const lead =
+  'Standalone interactive pages: diagrams, comparisons and explainers. Each one opens on its own.';
+---
+
+<BaseLayout title="Exhibits" description={lead}>
+  <div class="mx-auto w-full max-w-shell px-4 py-12 sm:px-8 sm:py-16">
+    <div class="max-w-measure">
+      <PageHeader title="Exhibits" icon="presentation" lead={lead} />
+
+      {
+        exhibits.length > 0 ? (
+          <div class="mt-10 space-y-12">
+            {exhibits.map((exhibit) => (
+              <article>
+                <h2 class="border-b border-tint pb-2 text-xl text-accent-strong">
+                  <a
+                    href={href(exhibitPath(exhibit))}
+                    class="transition-colors duration-150 hover:text-accent-deep"
+                  >
+                    {exhibit.data.title}
+                  </a>
+                </h2>
+                <div class="mt-2.5 flex flex-wrap items-center gap-x-2 gap-y-1.5 text-sm text-body">
+                  <span class="inline-flex items-center gap-1.5">
+                    <Icon name="calendar" class="text-accent" />
+                    <FormattedDate date={exhibit.data.date} format="short" />
+                  </span>
+                  {exhibit.data.tags.length > 0 && (
+                    <>
+                      <span class="text-tint" aria-hidden="true">
+                        /
+                      </span>
+                      <ul class="flex flex-wrap gap-1.5">
+                        {exhibit.data.tags.map((tag) => (
+                          <li class="rounded-[4px] bg-accent px-1.5 py-1 text-xs leading-none font-semibold text-on-accent">
+                            {tag}
+                          </li>
+                        ))}
+                      </ul>
+                    </>
+                  )}
+                </div>
+                <p class="mt-4 border-l-3 border-tint-soft pl-4">{exhibit.data.description}</p>
+                <div class="mt-4">
+                  <PillLink href={href(exhibitPath(exhibit))} iconEnd="chevrons-right">
+                    Open exhibit<span class="sr-only">: {exhibit.data.title}</span>
+                  </PillLink>
+                </div>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <p class="mt-10 text-muted">No exhibits published yet.</p>
+        )
+      }
+    </div>
+  </div>
+</BaseLayout>

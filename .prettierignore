@@ -6,3 +6,6 @@ package-lock.json
 # Submodule mounts — owned by other repositories. Never reformat them.
 src/content/blog/
 src/content/projects/
+
+# Exhibits are standalone pages published verbatim; reformatting could change Mermaid source.
+public/exhibits/

@@ -1,5 +1,5 @@
 import { defineCollection, type SchemaContext } from 'astro:content';
-import { glob } from 'astro/loaders';
+import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 /**
@@ -39,7 +39,23 @@ export const projectSchema = ({ image }: SchemaContext) =>
     cover: image().optional(),
   });
 
+/**
+ * Exhibits are standalone HTML pages in `public/exhibits/<id>.html`, published as-is.
+ * This list is only their catalogue: one entry per page, keyed by that file name.
+ */
+export const exhibitSchema = z.object({
+  title: z.string(),
+  description: z.string(),
+  date: z.coerce.date(),
+  tags: z.array(z.string()).default([]),
+  draft: z.boolean().default(false),
+});
+
 export const collections = {
+  exhibits: defineCollection({
+    loader: file('./src/content/exhibits.json'),
+    schema: exhibitSchema,
+  }),
   blog: defineCollection({
     loader: glob({ pattern: MARKDOWN, base: './src/content/blog' }),
     schema: blogSchema,

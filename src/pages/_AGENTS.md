@@ -15,7 +15,8 @@ is spelled `_AGENTS.md`; `npm run docs:check` accepts either name.
 | `rss.xml.ts`            | The feed. `GET` returns `@astrojs/rss` output from `getPosts()` — Blog and Writing together — linking each item through `postPath()`, with the base path folded into the channel link so items resolve under the project subpath.                                                                                              |
 | `projects/index.astro`  | The project list, featured first then newest, at reading width.                                                                                                                                                                                                                                                                |
 | `projects/[slug].astro` | One project. `getStaticPaths` maps every entry from `getProjects()`; renders a centred header (letter tile, title, date, tech badges, link pills), an optional optimised `cover` image, and the Markdown body in `ProseLayout`.                                                                                                |
-| `exhibits/index.astro`  | Exhibits: the catalogue of standalone pages in `public/exhibits/`, from `getExhibits()`, each with date, tags, description and an Open pill linking through `exhibitPath()`. The pages themselves are not routes; Astro copies them from `public/`.                                                                            |
+| `exhibits/index.astro`  | Exhibits: the catalogue of exhibits, from `getExhibits()`, each with date, tags, description and an Open pill linking through `exhibitPath()`.                                                                                                                                                                                 |
+| `exhibits/[slug].astro` | One exhibit: the fragment `src/exhibits/<id>.html` (loaded raw with `import.meta.glob`) inside `BaseLayout`, with an All exhibits link. Adds `MermaidDiagrams` only when the fragment has a diagram. Build fails if a catalogue entry has no fragment.                                                                         |
 | `writing/index.astro`   | Writing: curated long-form, from `getResearch()`, as full `PostCard` entries with tags. Has its own empty state pointing at the Blog.                                                                                                                                                                                          |
 | `writing/[slug].astro`  | One Writing piece, from `getResearch()`, in `PostLayout`. Writing has no nav tab since 2026-11-27; Home still links its pieces.                                                                                                                                                                                                |
 | `blog/index.astro`      | Blog: everything that is not research, from `getNews()`, grouped by year as `PostRow`s, with a Topics card of all tags beside it.                                                                                                                                                                                              |
@@ -40,7 +41,8 @@ is spelled `_AGENTS.md`; `npm run docs:check` accepts either name.
 
 ## Don't
 
-- Don't add `<script>` to a page. The contact form's handler is the whole JS budget.
+- Don't add `<script>` to a page. The contact form's handler is the whole JS budget,
+  plus `MermaidDiagrams` on exhibit pages that draw diagrams.
 - Don't use `Astro.glob` or `getCollection` directly — see the first rule.
 - Don't hardcode a route string. Nav lives in `src/config/site.ts`; URLs go through
   `href()`.

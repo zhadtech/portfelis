@@ -431,6 +431,13 @@ deinit`) reproduces the fresh-clone state exactly and is the honest test;
   Writing still builds and Home still links it; only the tab is gone. First exhibit: "Three
   agent factories", rewritten to be about the frameworks rather than the owner.
 
+- **2026-11-27** — Exhibits now render inside the site layout, not as verbatim pages in
+  `public/`. The first version kept the artifact's own palette and IBM Plex fonts, so it
+  looked like a different site, and in Safari its Mermaid labels lost words. Fragments in
+  `src/exhibits/` now use only site tokens; `MermaidDiagrams.astro` colours diagrams from
+  those tokens, waits for fonts, and draws labels as SVG text. This supersedes the
+  "one-hue exception" in the entry above: the only exception left is the Mermaid script.
+
 ## Open questions
 
 None outstanding.

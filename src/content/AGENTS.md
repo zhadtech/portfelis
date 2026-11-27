@@ -9,15 +9,15 @@ Everything below is the committed fallback that renders when they are empty.
 Their contents are documented in their own READMEs, not here, and `scripts/check-docs.mjs`
 skips both directories for the same reason.
 
-| File                                                                                   | What it does                                                                                                                                                            |
-| -------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `samples/blog/reading-the-build-output.md`                                             | Short title, one tag, a fenced code block and an inline link.                                                                                                           |
-| `samples/blog/why-static-is-usually-the-right-default-for-a-small-personal-project.md` | `kind: research`, so a fresh clone fills the Writing section. Deliberately long title, four tags, and the blockquote / list / table paths.                              |
-| `samples/blog/measuring-what-the-reader-waits-for.md`                                  | `draft: true`. Visible in `astro dev`, absent from a production build — this is the draft-filtering test.                                                               |
-| `samples/projects/ledger.md`                                                           | `featured: true`, with both `repo` and `demo`, four `tech` entries and a code block. Exercises the featured-first ordering.                                             |
-| `samples/projects/field-notes.md`                                                      | Neither `repo` nor `demo`, one `tech` entry. Proves the card and detail page look deliberate without links.                                                             |
-| `exhibits.json`                                                                        | The Exhibits catalogue, committed and public: one object per page in `public/exhibits/`, whose `id` is that file's name without `.html`. Fields are in `exhibitSchema`. |
-| `samples/projects/atlas.md`                                                            | `draft: true`, `repo` only, with a table. The project-side draft test.                                                                                                  |
+| File                                                                                   | What it does                                                                                                                                                             |
+| -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `samples/blog/reading-the-build-output.md`                                             | Short title, one tag, a fenced code block and an inline link.                                                                                                            |
+| `samples/blog/why-static-is-usually-the-right-default-for-a-small-personal-project.md` | `kind: research`, so a fresh clone fills the Writing section. Deliberately long title, four tags, and the blockquote / list / table paths.                               |
+| `samples/blog/measuring-what-the-reader-waits-for.md`                                  | `draft: true`. Visible in `astro dev`, absent from a production build — this is the draft-filtering test.                                                                |
+| `samples/projects/ledger.md`                                                           | `featured: true`, with both `repo` and `demo`, four `tech` entries and a code block. Exercises the featured-first ordering.                                              |
+| `samples/projects/field-notes.md`                                                      | Neither `repo` nor `demo`, one `tech` entry. Proves the card and detail page look deliberate without links.                                                              |
+| `exhibits.json`                                                                        | The Exhibits catalogue, committed and public: one object per fragment in `src/exhibits/`, whose `id` is that file's name without `.html`. Fields are in `exhibitSchema`. |
+| `samples/projects/atlas.md`                                                            | `draft: true`, `repo` only, with a table. The project-side draft test.                                                                                                   |
 
 ## Rules
 

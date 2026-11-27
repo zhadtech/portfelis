@@ -28,9 +28,8 @@ publish a plain `AGENTS.md` in that folder as a page, and `_` is its "not a rout
 - **One hue.** `--hue-brand` in `src/styles/global.css` drives every color. Never
   introduce a literal color anywhere else.
 - **No new runtime JavaScript.** The only script that ships is the contact form's
-  submit handler. The one exception is `public/exhibits/`: each exhibit is a standalone
-  page with its own styles and scripts (CDN libraries pinned to an exact version). Exhibits
-  link back with a relative `./`, never a root path.
+  submit handler. The one exception is an exhibit page with diagrams:
+  `src/components/MermaidDiagrams.astro` loads Mermaid (pinned, from a CDN) on that page only.
 - **New dependencies must be logged** in `PROGRESS.md` under Decisions.
 - **Add a dependency by regenerating the lockfile**, not with `npm install <pkg>` alone:
   add it to `package.json`, then `rm -rf node_modules package-lock.json && npm install`.
@@ -56,11 +55,10 @@ Everything in `public/` is copied to the site root untouched, which is why this 
 documentation lives here rather than in a `public/AGENTS.md` — that file would be
 published too.
 
-| File                                         | What it does                                                                                                                                                                                                                                |
-| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `public/favicon.svg`                         | The tab icon. Three left-aligned bars on a solid tile. Its fill is the **only** hardcoded color in the repository: a static SVG cannot read `--hue-brand`, so update it by hand if you change the hue.                                      |
-| `public/exhibits/three-agent-factories.html` | An exhibit: a standalone page (originally a Claude artifact) comparing three agent workflows. Own palette, light and dark. Listed on `/exhibits` from `src/content/exhibits.json`. Loads Mermaid 11.4.1 from jsDelivr to draw its diagrams. |
-| `public/ginga-sengoku-gunyuuden-rai.bps`     | The English fan-translation patch (BPS) linked from the private `ginga-sengoku-gunyuuden-rai` project page. Here because the content repo is private and the site only emits a page's Markdown and images. Contains no ROM.                 |
+| File                                     | What it does                                                                                                                                                                                                                |
+| ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `public/favicon.svg`                     | The tab icon. Three left-aligned bars on a solid tile. Its fill is the **only** hardcoded color in the repository: a static SVG cannot read `--hue-brand`, so update it by hand if you change the hue.                      |
+| `public/ginga-sengoku-gunyuuden-rai.bps` | The English fan-translation patch (BPS) linked from the private `ginga-sengoku-gunyuuden-rai` project page. Here because the content repo is private and the site only emits a page's Markdown and images. Contains no ROM. |
 
 Reference these files as `href('/favicon.svg')`, never `/favicon.svg`. Nothing here is
 processed, hashed, or optimised — images that should go through Astro's image pipeline

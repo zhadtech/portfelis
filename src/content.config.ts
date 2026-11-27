@@ -40,8 +40,8 @@ export const projectSchema = ({ image }: SchemaContext) =>
   });
 
 /**
- * Exhibits are standalone HTML pages in `public/exhibits/<id>.html`, published as-is.
- * This list is only their catalogue: one entry per page, keyed by that file name.
+ * Exhibits are HTML fragments in `src/exhibits/<id>.html`, rendered by
+ * `src/pages/exhibits/[slug].astro`. This list is their catalogue, keyed by file name.
  */
 export const exhibitSchema = z.object({
   title: z.string(),

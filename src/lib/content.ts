@@ -166,8 +166,9 @@ export async function usingSamples(): Promise<boolean> {
 }
 
 /**
- * Exhibits: standalone HTML pages (often Claude artifacts) committed under
- * `public/exhibits/`. Public by nature, so there is no private mount and no sample swap.
+ * Exhibits: HTML fragments (often reworked Claude artifacts) committed under
+ * `src/exhibits/`, rendered in the site layout. Public by nature, so there is no private
+ * mount and no sample swap.
  */
 export async function getExhibits(): Promise<Exhibit[]> {
   return visible(await safely('exhibits')).sort(byNewest);
@@ -175,5 +176,5 @@ export async function getExhibits(): Promise<Exhibit[]> {
 
 /** App-relative URL of an exhibit's page. Pass the result through `href()`. */
 export function exhibitPath(exhibit: Exhibit): string {
-  return `/exhibits/${exhibit.id}.html`;
+  return `/exhibits/${exhibit.id}`;
 }

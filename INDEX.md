@@ -58,7 +58,8 @@ open that file, then read that folder's `AGENTS.md`.
 | Edit the projects grid page                           | `src/pages/projects/index.astro`                                                              |
 | Edit a project detail page                            | `src/pages/projects/[slug].astro`                                                             |
 | Edit the Writing index                                | `src/pages/writing/index.astro`                                                               |
-| Add an exhibit (a standalone HTML page or artifact)   | `public/exhibits/<id>.html` + an entry in `src/content/exhibits.json`                         |
+| Add an exhibit (for example a Claude artifact)        | `src/exhibits/AGENTS.md`, then `src/exhibits/<id>.html` + `src/content/exhibits.json`         |
+| Change how exhibit diagrams are drawn or coloured     | `src/components/MermaidDiagrams.astro`                                                        |
 | Edit the Exhibits index                               | `src/pages/exhibits/index.astro`                                                              |
 | Change which posts get a Writing page                 | `src/pages/writing/[slug].astro`                                                              |
 | Edit the Blog index                                   | `src/pages/blog/index.astro`                                                                  |

@@ -1,121 +1,110 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Three Agent Factories</title>
-<meta name="description" content="Three ways to run a team of coding agents, and where the human sits in each: a 13-role gated process, the software_factory lean team, and Lauren Tan's pstack workflow.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<!--
+  Exhibit fragment. Rendered inside BaseLayout by src/pages/exhibits/[slug].astro.
+  Colors come only from the site's tokens (src/styles/global.css). Mermaid diagrams use
+  the placeholders {{human}}, {{human-wash}}, {{check}}, {{check-wash}}, {{gate}} and
+  {{gate-wash}} in classDef lines; the page fills them from the same palette.
+-->
 <style>
-/* A standalone exhibit: it carries its own palette and does not read the site's --hue-brand.
-   Layout: one reading column; diagrams and the oversight matrix break out wider.
-   Amber always means "a human acts here". */
-:root{
-  color-scheme:light;
-  --bg:#f5f6f9; --surface:#ffffff; --fg:#172033; --muted:#5a6478; --line:#d8dde7;
-  --accent:#2f56c9; --human:#b87808; --human-bg:#fff2d6; --check:#17806f; --check-bg:#dcf3ee;
-  --a:#7a5bd0; --b:#2f56c9; --c:#17806f;
-  --f-display:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
-  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --f-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
-}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0f131a; --surface:#161c26; --fg:#e5e9f0; --muted:#97a1b4; --line:#2a3342;
-  --accent:#86a3ff; --human:#f2b440; --human-bg:#3a2b0c; --check:#43c7b0; --check-bg:#0f3530;
-  --a:#a98cf5; --b:#86a3ff; --c:#43c7b0; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0f131a; --surface:#161c26; --fg:#e5e9f0; --muted:#97a1b4; --line:#2a3342;
-  --accent:#86a3ff; --human:#f2b440; --human-bg:#3a2b0c; --check:#43c7b0; --check-bg:#0f3530;
-  --a:#a98cf5; --b:#86a3ff; --c:#43c7b0; color-scheme:dark}
-*,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.6}
-img{max-width:100%}
-.wrap{max-width:1080px;margin:0 auto;padding-block:28px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:56px}
-.back{font-size:.9rem;text-decoration:none;display:inline-flex;gap:6px;align-items:center;margin-bottom:22px}
-.back:hover{text-decoration:underline;text-underline-offset:4px}
-.prose{max-width:68ch}
-h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.15;margin:0}
-h1{font-size:clamp(2rem,5vw,3.1rem);font-weight:700;letter-spacing:-.01em}
-h2{font-size:1.75rem;font-weight:600;margin-bottom:12px}
-h3{font-size:1.2rem;font-weight:600}
-p{margin:0 0 12px}
-.eyebrow{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
-.lede{font-size:1.15rem;color:var(--muted);max-width:62ch;margin-top:14px}
-code,.mono{font-family:var(--f-mono);font-size:.88em}
-a{color:var(--accent)}
-.legend{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:.9rem;color:var(--muted);margin-top:18px}
-.legend span{display:inline-flex;align-items:center;gap:8px}
-.sw{width:14px;height:14px;border-radius:3px;display:inline-block;border:1.5px solid}
-.sw.h{background:var(--human-bg);border-color:var(--human)}
-.sw.k{background:var(--check-bg);border-color:var(--check)}
-.sw.g{background:var(--surface);border-color:var(--line)}
+  .exhibit {
+    /* Three series, all in the brand hue, told apart by lightness. */
+    --ser-a: var(--color-accent-deep);
+    --ser-b: var(--color-accent-strong);
+    --ser-c: var(--color-accent);
+    display: grid;
+    gap: 3.5rem;
+  }
+  .exhibit h1 { font-size: var(--text-4xl); line-height: 1.1; letter-spacing: -0.02em; color: var(--color-accent-strong); }
+  .exhibit h2 { font-size: var(--text-2xl); line-height: 1.2; margin-bottom: 0.75rem; color: var(--color-accent-strong); }
+  .exhibit h3 { font-size: var(--text-lg); line-height: 1.3; }
+  .exhibit p { margin: 0 0 0.75rem; }
+  .exhibit a { color: var(--color-accent-strong); text-decoration: underline; text-decoration-color: var(--color-tint); text-underline-offset: 4px; }
+  .exhibit a:hover { text-decoration-color: currentColor; }
+  .exhibit code, .exhibit .mono { font-family: var(--font-mono); font-size: 0.85em; }
+  .exhibit .muted { color: var(--color-muted); }
+  .exhibit .measure { max-width: var(--container-measure); }
+  .exhibit .ser-a { color: var(--ser-a); }
+  .exhibit .ser-b { color: var(--ser-b); }
+  .exhibit .ser-c { color: var(--ser-c); }
+  .exhibit .eyebrow { font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.6rem; }
+  .exhibit .lede { font-size: var(--text-lg); line-height: 1.5; color: var(--color-body); max-width: 62ch; margin-top: 0.9rem; }
+  .exhibit > header { border-bottom: 2px solid var(--color-tint-soft); padding-bottom: 1.5rem; }
 
-/* three method cards */
-.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-@media (max-width:820px){.trio{grid-template-columns:1fr}}
-.m{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:20px;display:grid;gap:10px;align-content:start;border-top:4px solid var(--mc)}
-.m.a{--mc:var(--a)} .m.b{--mc:var(--b)} .m.c{--mc:var(--c)}
-.tag{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mc)}
-.m dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:.9rem}
-.m dt{color:var(--muted)} .m dd{margin:0}
-.m .thesis{font-size:.98rem}
+  /* Legend and markers. Human and check are the two meaning-carrying colours, derived
+     from the brand hue (complement and a quarter turn) so the knob still moves them. */
+  .exhibit { --human: oklch(0.6 0.13 calc(var(--hue-brand) - 186)); --human-wash: oklch(0.95 0.045 calc(var(--hue-brand) - 186));
+             --check: oklch(0.5 0.09 calc(var(--hue-brand) - 80)); --check-wash: oklch(0.95 0.03 calc(var(--hue-brand) - 80)); }
+  .exhibit .legend { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; font-size: var(--text-sm); color: var(--color-muted); margin-top: 1.1rem; }
+  .exhibit .legend span { display: inline-flex; align-items: center; gap: 0.5rem; }
+  .exhibit .sw { width: 14px; height: 14px; border-radius: 3px; display: inline-block; border: 1.5px solid; }
+  .exhibit .sw.h { background: var(--human-wash); border-color: var(--human); }
+  .exhibit .sw.k { background: var(--check-wash); border-color: var(--check); }
+  .exhibit .sw.g { background: var(--color-surface); border-color: var(--color-tint); }
 
-/* numbers */
-.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.n{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;display:grid;gap:4px}
-.n.hl{border-color:var(--human);background:var(--human-bg)}
-.n .k{font-size:.82rem;color:var(--muted)}
-.n .v{font-family:var(--f-display);font-size:1.7rem;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.1}
-.n .s{font-size:.85rem;color:var(--muted)}
-.note{font-size:.85rem;color:var(--muted);max-width:80ch}
+  .exhibit .card, .exhibit .m, .exhibit .n, .exhibit .dg, .exhibit .rung, .exhibit .tbl {
+    background: var(--color-page); border: 1px solid var(--color-line); border-radius: var(--radius-card); box-shadow: var(--shadow-card);
+  }
 
-/* diagrams */
-.diagrams{display:grid;gap:28px}
-.dg{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:20px;display:grid;gap:12px;min-width:0}
-.dg header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;align-items:baseline}
-.dg .scroll{overflow-x:auto}
-.dg pre.mermaid{margin:0;background:transparent;min-width:640px;display:flex;justify-content:center;font-size:.8rem;color:var(--muted)}
-.dg .human-list{font-size:.92rem;margin:0;padding-left:20px;display:grid;gap:4px}
-.dg .human-list li::marker{color:var(--human)}
+  /* three method cards */
+  .exhibit .trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  @media (max-width: 820px) { .exhibit .trio { grid-template-columns: 1fr; } }
+  .exhibit .m { padding: 1.2rem; display: grid; gap: 0.6rem; align-content: start; border-top: 4px solid var(--mc); }
+  .exhibit .m.a { --mc: var(--ser-a); } .exhibit .m.b { --mc: var(--ser-b); } .exhibit .m.c { --mc: var(--ser-c); }
+  .exhibit .tag { font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.06em; text-transform: uppercase; color: var(--mc); }
+  .exhibit .m dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 0.75rem; font-size: var(--text-sm); }
+  .exhibit .m dt { color: var(--color-muted); } .exhibit .m dd { margin: 0; }
 
-/* matrix */
-.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
-table{border-collapse:collapse;width:100%;min-width:760px;font-size:.9rem}
-th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-thead th{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
-thead th.a{color:var(--a)} thead th.b{color:var(--b)} thead th.c{color:var(--c)}
-tbody th{font-weight:600;width:16%}
-tr:last-child td,tr:last-child th{border-bottom:0}
-.pill{display:inline-block;font-family:var(--f-mono);font-size:.7rem;padding:1px 7px;border-radius:999px;margin-right:6px;border:1px solid;white-space:nowrap;vertical-align:1px}
-.pill.h{color:var(--human);background:var(--human-bg);border-color:var(--human)}
-.pill.e{color:var(--human);border-color:var(--human);border-style:dashed}
-.pill.k{color:var(--check);background:var(--check-bg);border-color:var(--check)}
+  /* numbers */
+  .exhibit .nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.75rem; }
+  .exhibit .n { padding: 1rem; display: grid; gap: 0.25rem; }
+  .exhibit .n.hl { border-color: var(--human); background: var(--human-wash); }
+  .exhibit .n .k { font-size: var(--text-sm); color: var(--color-muted); }
+  .exhibit .n .v { font-family: var(--font-display); font-size: var(--text-2xl); font-weight: 700; color: var(--color-ink); font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .exhibit .n .s { font-size: var(--text-sm); color: var(--color-muted); }
+  .exhibit .note { font-size: var(--text-sm); color: var(--color-muted); max-width: 80ch; margin-top: 0.9rem; }
 
-/* shifts */
-.shifts{display:grid;gap:0;border-top:1px solid var(--line)}
-.shift{display:grid;grid-template-columns:180px repeat(3,minmax(0,1fr));gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:.93rem}
-.shift .lbl{font-weight:600}
-.shift div:nth-child(2){color:var(--a)} .shift div:nth-child(3){color:var(--b)} .shift div:nth-child(4){color:var(--c)}
-.shift div:nth-child(n+2) span{color:var(--fg)}
-@media (max-width:820px){.shift{grid-template-columns:1fr;gap:4px}}
+  /* diagrams */
+  .exhibit .diagrams { display: grid; gap: 1.75rem; }
+  .exhibit .dg { padding: 1.2rem; display: grid; gap: 0.75rem; min-width: 0; }
+  .exhibit .dg header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.4rem 1rem; align-items: baseline; }
+  .exhibit .dg .scroll { overflow-x: auto; }
+  .exhibit .dg pre.mermaid { margin: 0; background: transparent; min-width: 640px; white-space: pre-wrap; font-size: var(--text-xs); color: var(--color-muted); }
+  .exhibit .mermaid-diagram svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+  .exhibit .human-list { font-size: var(--text-sm); margin: 0; padding-left: 1.25rem; display: grid; gap: 0.25rem; list-style: disc; }
+  .exhibit .human-list li::marker { color: var(--human); }
 
-/* ladder */
-.ladder{display:grid;gap:14px;counter-reset:rung}
-.rung{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px 20px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 16px}
-.rung::before{counter-increment:rung;content:counter(rung);grid-row:1/span 3;font-family:var(--f-display);font-size:1.8rem;font-weight:700;color:var(--c);line-height:1}
-.rung p{margin:0;font-size:.95rem}
-.rung .why{color:var(--muted);font-size:.88rem}
-.sources{font-size:.85rem;color:var(--muted);display:grid;gap:4px}
-.sources ul{margin:0;padding-left:18px;display:grid;gap:3px}
+  /* matrix */
+  .exhibit .tbl { overflow-x: auto; }
+  .exhibit table { border-collapse: collapse; width: 100%; min-width: 760px; font-size: var(--text-sm); }
+  .exhibit th, .exhibit td { padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--color-line); text-align: left; vertical-align: top; }
+  .exhibit thead th { font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-muted); font-weight: 500; background: var(--color-surface); }
+  .exhibit thead th.a { color: var(--ser-a); } .exhibit thead th.b { color: var(--ser-b); } .exhibit thead th.c { color: var(--ser-c); }
+  .exhibit tbody th { font-weight: 600; width: 16%; color: var(--color-ink); }
+  .exhibit tr:last-child td, .exhibit tr:last-child th { border-bottom: 0; }
+  .exhibit .pill { display: inline-block; font-family: var(--font-mono); font-size: var(--text-xs); font-style: normal; padding: 1px 7px; border-radius: 999px; margin-right: 6px; border: 1px solid; white-space: nowrap; vertical-align: 1px; }
+  .exhibit .pill.h { color: var(--human); background: var(--human-wash); border-color: var(--human); }
+  .exhibit .pill.e { color: var(--human); border-color: var(--human); border-style: dashed; }
+  .exhibit .pill.k { color: var(--check); background: var(--check-wash); border-color: var(--check); }
+
+  /* shifts */
+  .exhibit .shifts { display: grid; border-top: 1px solid var(--color-line); }
+  .exhibit .shift { display: grid; grid-template-columns: 180px repeat(3, minmax(0, 1fr)); gap: 1rem; padding: 0.85rem 0; border-bottom: 1px solid var(--color-line); font-size: var(--text-sm); }
+  .exhibit .shift .lbl { font-weight: 600; color: var(--color-ink); }
+  .exhibit .shift > div:nth-child(2) { border-left: 3px solid var(--ser-a); padding-left: 0.6rem; }
+  .exhibit .shift > div:nth-child(3) { border-left: 3px solid var(--ser-b); padding-left: 0.6rem; }
+  .exhibit .shift > div:nth-child(4) { border-left: 3px solid var(--ser-c); padding-left: 0.6rem; }
+  @media (max-width: 820px) { .exhibit .shift { grid-template-columns: 1fr; gap: 0.3rem; } }
+
+  /* ladder */
+  .exhibit .ladder { display: grid; gap: 0.9rem; counter-reset: rung; }
+  .exhibit .rung { padding: 1.1rem 1.25rem; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 0.25rem 1rem; }
+  .exhibit .rung::before { counter-increment: rung; content: counter(rung); grid-row: 1 / span 3; font-family: var(--font-display); font-size: var(--text-3xl); font-weight: 800; color: var(--color-accent); line-height: 1; }
+  .exhibit .rung p { margin: 0; }
+  .exhibit .rung .why { color: var(--color-muted); font-size: var(--text-sm); }
+  .exhibit .sources { font-size: var(--text-sm); color: var(--color-muted); display: grid; gap: 0.25rem; }
+  .exhibit .sources ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.2rem; list-style: disc; }
 </style>
-</head>
-<body>
-<div class="wrap">
 
 <header>
-  <a class="back" href="./">&larr; All exhibits</a>
   <div class="eyebrow">Exhibit · process comparison · 24 Nov 2026</div>
   <h1>Three agent factories, and where the human sits in each</h1>
   <p class="lede">Three ways to run a team of coding agents: a 13-role process behind phase gates, the software_factory lean team, and Lauren Tan's pstack workflow. Each one puts its trust in a different place: in documents, in roles, or in the environment. That choice decides where the human sits.</p>
@@ -152,47 +141,47 @@ tr:last-child td,tr:last-child th{border-bottom:0}
 <section>
   <div class="eyebrow">Measured on one project, from git</div>
   <h2>The change a human feels most</h2>
-  <p class="prose">The same mobile app project ran under v1, then moved to v2. The biggest change for the person in charge was not speed. It was where their attention went. The paper relay disappeared, and code output rose. But the human operator was pulled in twice as often, because work now stops at every open question.</p>
+  <p class="measure">The same mobile app project ran under v1, then moved to v2. The biggest change for the person in charge was not speed. It was where their attention went. The paper relay disappeared, and code output rose. But the human operator was pulled in twice as often, because work now stops at every open question.</p>
   <div class="nums">
     <div class="n hl"><span class="k">Times the human operator is needed, per day</span><span class="v">2.5 → 5.1</span><span class="s">twice as many interruptions</span></div>
     <div class="n"><span class="k">Code lines added per day</span><span class="v">1,108 → 1,624</span><span class="s">+47% (.ts .tsx .swift .js)</span></div>
     <div class="n"><span class="k">Markdown lines added per day</span><span class="v">1,680 → 392</span><span class="s">−77%: the paper relay is gone</span></div>
     <div class="n"><span class="k">Markdown per line of code</span><span class="v">1.5 → 0.24</span><span class="s">v1 wrote more documents than code</span></div>
   </div>
-  <p class="note" style="margin-top:14px">v1: 54 days, 797 commits. v2: 12 days, 199 commits. “Times needed” counts commits that name the lead engineer. Line counts come from <code>git log --numstat</code> and include some generated files, so read them as rough. An audit at the switch found that v1 had run 359 steps, of which 71 were code. One small change took 6 role steps and 5 review rounds for 93 lines of app code. For comparison, Lauren Tan reports about 3,000 PRs to production in one month of her own, about 11,000 for her team, and a revert rate of about 0.5%. She says it took about six months of environment work to get there.</p>
+  <p class="note">v1: 54 days, 797 commits. v2: 12 days, 199 commits. “Times needed” counts commits that name the lead engineer. Line counts come from <code>git log --numstat</code> and include some generated files, so read them as rough. An audit at the switch found that v1 had run 359 steps, of which 71 were code. One small change took 6 role steps and 5 review rounds for 93 lines of app code. For comparison, Lauren Tan reports about 3,000 PRs to production in one month of her own, about 11,000 for her team, and a revert rate of about 0.5%. She says it took about six months of environment work to get there.</p>
 </section>
 
 <section class="diagrams">
   <div>
     <div class="eyebrow">The flows</div>
     <h2>How the agents build the software</h2>
-    <p class="prose">Amber nodes are the places a human must act before work moves on. Green nodes are checks that run with no judgment involved.</p>
+    <p class="measure">Amber nodes are the places a human must act before work moves on. Green nodes are checks that run with no judgment involved.</p>
   </div>
 
   <article class="dg">
-    <header><h3 style="color:var(--a)">v1 · 13 roles behind phase gates</h3><span class="mono" style="color:var(--muted)">54 days on one project</span></header>
+    <header><h3 class="ser-a">v1 · 13 roles behind phase gates</h3><span class="mono muted">54 days on one project</span></header>
     <div class="scroll"><pre class="mermaid">
-%%{init: {"flowchart": {"wrappingWidth": 260, "padding": 12}}}%%
 flowchart TD
-  Z(["Human: continue"]):::human --> D["Dispatcher <br/> reads NEXT ACTION, then the plan"]
-  D --> PM["project-manager <br/> charter, RAID log, plan"]
+  Z(["Human: continue"]):::human --> D["Dispatcher &lt;br/&gt; reads NEXT ACTION, then the plan"]
+  D --> PM["project-manager &lt;br/&gt; charter, RAID log, plan"]
   PM --> R0["8 role plan reviews, in parallel"]
   R0 --> G0{{"G0 gate"}}:::gate
-  G0 --> BA["business-analyst <br/> SRS, stories, acceptance criteria"]
+  G0 --> BA["business-analyst &lt;br/&gt; SRS, stories, acceptance criteria"]
   BA --> RV1["cross-role reviews"] --> G1{{"G1 gate"}}:::gate
-  G1 --> DS["architect · UX · data · security · perf <br/> one design paper each, ADRs, threat model"]
+  G1 --> DS["architect · UX · data · security · perf &lt;br/&gt; one design paper each, ADRs, threat model"]
   DS --> RV2["reviews, waivers"] --> G2{{"G2 gate"}}:::gate
   G2 --> HQ(["Human answers question batches"]):::human
-  HQ --> SWE["software-engineer <br/> one step"]
-  SWE --> CR["code-reviewer"] --> VF["qa-lead · automation · perf · security <br/> verify"]
+  HQ --> SWE["software-engineer &lt;br/&gt; one step"]
+  SWE --> CR["code-reviewer"] --> VF["qa-lead · automation · perf · security &lt;br/&gt; verify"]
   VF --> G4{{"G4 gate"}}:::gate
-  G4 --> DO["devops <br/> build to the phone"]
+  G4 --> DO["devops &lt;br/&gt; build to the phone"]
   DO --> HP(["Human installs the build and checks it"]):::human
   HP --> G5{{"G5 go / no-go"}}:::gate
   G5 --> HM(["Human pushes and merges"]):::human
   SWE -. "every step: tick the plan, append progress, commit" .-> D
-  classDef human fill:#ffe7b0,stroke:#b87808,stroke-width:2px,color:#2a1a00
-  classDef gate fill:#e8e2fb,stroke:#7a5bd0,color:#1d1240
+  classDef human fill:{{human-wash}},stroke:{{human}},stroke-width:2px,color:{{ink}}
+  classDef gate fill:{{gate-wash}},stroke:{{gate}},color:{{ink}}
+  classDef check fill:{{check-wash}},stroke:{{check}},color:{{ink}}
 </pre></div>
     <ul class="human-list">
       <li>Gates are recorded decisions. The PM chairs every gate, and the security officer can veto G2, G4 and G5.</li>
@@ -202,34 +191,34 @@ flowchart TD
   </article>
 
   <article class="dg">
-    <header><h3 style="color:var(--b)">v2 · software_factory lean team</h3><span class="mono" style="color:var(--muted)">12 days on the same project</span></header>
+    <header><h3 class="ser-b">v2 · software_factory lean team</h3><span class="mono muted">12 days on the same project</span></header>
     <div class="scroll"><pre class="mermaid">
-%%{init: {"flowchart": {"wrappingWidth": 260, "padding": 12}}}%%
 flowchart TD
-  Z(["Human: continue, or a new request"]):::human --> T["team dispatcher <br/> does no role work"]
+  Z(["Human: continue, or a new request"]):::human --> T["team dispatcher &lt;br/&gt; does no role work"]
   T --> Q{"step already queued?"}
-  Q -- no --> P["product <br/> steps S/M/L, criteria, verify command"]
+  Q -- no --> P["product &lt;br/&gt; steps S/M/L, criteria, verify command"]
   P --> HC(["Human confirms the steps"]):::human
   HC --> N
   Q -- yes --> N["next-step"]
   N --> L{"risky step?"}
-  L -- yes --> A["architect <br/> design, decisions log"]
+  L -- yes --> A["architect &lt;br/&gt; design, decisions log"]
   L -- no --> B
-  A --> B["builder <br/> branch, tests first, smallest change"]
+  A --> B["builder &lt;br/&gt; branch, tests first, smallest change"]
   B --> V["verify command + verify script"]:::check
   V --> RV{"M or L?"}
   RV -- yes --> REV["reviewer, one round"]
   REV -- "blocking" --> B
   REV -- "approve" --> H
   RV -- "S" --> H{"blocked, or an open question?"}:::check
-  H -- yes --> HW(["Human answers the waiting list <br/> or acts on a device"]):::human
+  H -- yes --> HW(["Human answers the waiting list &lt;br/&gt; or acts on a device"]):::human
   HW --> B
   H -- no --> N
-  N -- "nothing ready" --> REL["release <br/> draft PR, rollback plan"]
+  N -- "nothing ready" --> REL["release &lt;br/&gt; draft PR, rollback plan"]
   REL --> HM(["Human merges, pushes, deploys"]):::human
-  HK["hooks: state card, role-work guard, <br/> size budgets, queue check, handoff check"]:::check -.-> B
-  classDef human fill:#ffe7b0,stroke:#b87808,stroke-width:2px,color:#2a1a00
-  classDef check fill:#d4f1ea,stroke:#17806f,color:#06302a
+  HK["hooks: state card, role-work guard, &lt;br/&gt; size budgets, queue check, handoff check"]:::check -.-> B
+  classDef human fill:{{human-wash}},stroke:{{human}},stroke-width:2px,color:{{ink}}
+  classDef gate fill:{{gate-wash}},stroke:{{gate}},color:{{ink}}
+  classDef check fill:{{check-wash}},stroke:{{check}},color:{{ink}}
 </pre></div>
     <ul class="human-list">
       <li>Within one project the lead engineer confirms the steps, answers what is open, does the physical acts (simulator sign-ins, OS dialogs, installing on a phone), and does every merge, push and deploy.</li>
@@ -239,28 +228,28 @@ flowchart TD
   </article>
 
   <article class="dg">
-    <header><h3 style="color:var(--c)">pstack · Lauren Tan's pipeline</h3><span class="mono" style="color:var(--muted)">from her pstack guide and a Nov 2026 talk</span></header>
+    <header><h3 class="ser-c">pstack · Lauren Tan's pipeline</h3><span class="mono muted">from her pstack guide and a Nov 2026 talk</span></header>
     <div class="scroll"><pre class="mermaid">
-%%{init: {"flowchart": {"wrappingWidth": 260, "padding": 12}}}%%
 flowchart TD
-  HG(["Human: goal + a finish condition that can pass or fail <br/> or approves a figure-it-out plan"]):::human --> PM["/poteto-mode <br/> matches 1 of 22 playbooks"]
-  SL["Slack reports · Sentry alerts"] --> TR["triage automation <br/> can stop the line"]
-  TR --> RP["repro agent <br/> attaches video and screenshots"]
+  HG(["Human: goal + a finish condition that can pass or fail &lt;br/&gt; or approves a figure-it-out plan"]):::human --> PM["/poteto-mode &lt;br/&gt; matches 1 of 22 playbooks"]
+  SL["Slack reports · Sentry alerts"] --> TR["triage automation &lt;br/&gt; can stop the line"]
+  TR --> RP["repro agent &lt;br/&gt; attaches video and screenshots"]
   RP --> PM
-  PM --> PAR["parallel cloud agents <br/> one owner per PR, own VM and branch"]
-  PAR --> LP["loop: smallest change, then verify against the real app, <br/> then commit or discard, then one decision-log row"]
-  LP --> DC["deterministic checks: lint bans, types, <br/> import boundaries, tests, TLA+ / Lean"]:::check
-  DC --> VS["verify-app skill drives the real app <br/> + swarm of fresh verifiers + review bot"]:::check
+  PM --> PAR["parallel cloud agents &lt;br/&gt; one owner per PR, own VM and branch"]
+  PAR --> LP["loop: smallest change, then verify against the real app, &lt;br/&gt; then commit or discard, then one decision-log row"]
+  LP --> DC["deterministic checks: lint bans, types, &lt;br/&gt; import boundaries, tests, TLA+ / Lean"]:::check
+  DC --> VS["verify-app skill drives the real app &lt;br/&gt; + swarm of fresh verifiers + review bot"]:::check
   VS -- "findings" --> LP
   VS -- "clean verdict on the merging patch" --> AM["auto-merge"]:::check
-  AM --> FZ["post-release fuzz agents use the app like a user, <br/> then open a fix PR and auto-merge it"]
+  AM --> FZ["post-release fuzz agents use the app like a user, &lt;br/&gt; then open a fix PR and auto-merge it"]
   FZ --> RP
-  AM --> AU(["Human morning audit <br/> reads the Attention list, the evidence, the reverts"]):::human
-  AU --> EN(["Human turns each repeated correction <br/> into a lint rule, type or check"]):::human
+  AM --> AU(["Human morning audit &lt;br/&gt; reads the Attention list, the evidence, the reverts"]):::human
+  AU --> EN(["Human turns each repeated correction &lt;br/&gt; into a lint rule, type or check"]):::human
   EN --> DC
-  GU(["Human keeps: product direction, permissions, <br/> consequential infra and data changes"]):::human -.-> PM
-  classDef human fill:#ffe7b0,stroke:#b87808,stroke-width:2px,color:#2a1a00
-  classDef check fill:#d4f1ea,stroke:#17806f,color:#06302a
+  GU(["Human keeps: product direction, permissions, &lt;br/&gt; consequential infra and data changes"]):::human -.-> PM
+  classDef human fill:{{human-wash}},stroke:{{human}},stroke-width:2px,color:{{ink}}
+  classDef gate fill:{{gate-wash}},stroke:{{gate}},color:{{ink}}
+  classDef check fill:{{check-wash}},stroke:{{check}},color:{{ink}}
 </pre></div>
     <ul class="human-list">
       <li>The human works at the two ends of the pipe: before (goal, done check, product direction) and after (auditing evidence). Very little happens in the middle.</li>
@@ -273,7 +262,7 @@ flowchart TD
 <section>
   <div class="eyebrow">Oversight matrix</div>
   <h2>When and where the human enters the loop</h2>
-  <div class="legend" style="margin:0 0 14px">
+  <div class="legend" style="margin: 0 0 0.9rem">
     <span><i class="pill h">human</i>required every time</span>
     <span><i class="pill e">by exception</i>only when something escalates</span>
     <span><i class="pill k">check</i>automated</span>
@@ -310,7 +299,7 @@ flowchart TD
 <section>
   <div class="eyebrow">How far a lean team can climb</div>
   <h2>The next rungs, in order</h2>
-  <p class="prose">Lauren Tan's own advice is to earn trust before adding parallel agents: “a hundred cloud agents just produce garbage” without it. Rungs 1 and 2 are cheap and pay off on every later step, so they come before anything that multiplies agents. Unlimited tokens help at rungs 4 and 5, not at 1 to 3.</p>
+  <p class="measure">Lauren Tan's own advice is to earn trust before adding parallel agents: “a hundred cloud agents just produce garbage” without it. Rungs 1 and 2 are cheap and pay off on every later step, so they come before anything that multiplies agents. Unlimited tokens help at rungs 4 and 5, not at 1 to 3.</p>
   <div class="ladder">
     <div class="rung"><h3>Turn reviewer findings into checks</h3><p>In the 12 days of v2 there were 42 review commits. Read the blocking findings, and make each kind that repeats into a lint rule, a type or a test in the verify script. software_factory waits for an incident to happen twice before it makes a rule. Inside a single project, write the check the first time.</p><p class="why">This is her central rule. Each check also cuts the reviewer's work on every later step.</p></div>
     <div class="rung"><h3>Build an app verification skill</h3><p>Give agents a CLI that launches the simulator, drives the app's core screens from a feature map, and records video. Give the simulators their own test accounts, set up once, so agents never sign in to the lead engineer's own accounts. Most items on the human's waiting list were device acts (sign-ins, OS dialogs, taps) that this removes.</p><p class="why">pstack's <code>/create-verification-skill</code> does this.</p></div>
@@ -331,45 +320,3 @@ flowchart TD
     <li>Caveat: her numbers vary by talk and date (1,000, 2,000, 2,500, 3,000 and 4,000 PRs a month). The 3,000 and 11,000 figures are from the 11 Nov talk. Coverage names her employer as SpaceXSI (Grok Bot); pstack was written while she was at Cursor.</li>
   </ul>
 </section>
-
-</div>
-
-<!-- Mermaid, pinned, from a CDN. Without JavaScript the diagram source stays visible as text. -->
-<style>.mermaid-diagram{margin-block:4px}.mermaid-diagram svg{display:block;margin:0 auto;max-width:100%;height:auto}</style>
-<script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"></script>
-<script>(function(){
-var PAL={light:{surface:"#f4efe4",text:"#42392e",line:"#8a7f6d",border:"#7a6c52",bg:"#fffdf8"},dark:{surface:"#262b34",text:"#f2f3f5",line:"#a8adb8",border:"#9aa4b8",bg:"#1f232b"}};
-if(typeof mermaid==='undefined')return;
-var pres=Array.prototype.slice.call(document.querySelectorAll('pre.mermaid'));
-if(!pres.length)return;
-var mq=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
-var root=document.documentElement;
-var items=pres.map(function(pre){var m=document.createElement('div');m.className='mermaid-diagram';return {pre:pre,mount:m,src:pre.textContent||''};});
-var seq=0,gen=0,lastKey='';
-function surfaceOf(el){var c=getComputedStyle(el).backgroundColor;return (c&&c!=='transparent'&&c!=='rgba(0, 0, 0, 0)')?c:null;}
-function render(){
-var theme=root.getAttribute('data-theme');
-var dark=theme==='dark'||(!!(mq&&mq.matches)&&theme!=='light');
-var pal=dark?PAL.dark:PAL.light;
-var bg=surfaceOf(document.querySelector('.dg'))||pal.bg;
-var key=(dark?'d':'l')+'|'+bg;if(key===lastKey)return;lastKey=key;
-var g=++gen;var font=getComputedStyle(document.body).fontFamily||'sans-serif';
-var nat={useMaxWidth:false};
-mermaid.initialize({startOnLoad:false,securityLevel:'strict',theme:'base',flowchart:nat,
-themeVariables:{background:bg,mainBkg:pal.surface,primaryColor:pal.surface,primaryTextColor:pal.text,lineColor:pal.line,primaryBorderColor:pal.border,nodeBorder:pal.border,edgeLabelBackground:bg,titleColor:pal.text,darkMode:dark,fontSize:'16px',fontFamily:font},
-themeCSS:'.node rect, .node circle, .node polygon, .node path { stroke-width: 2px; }'});
-items.forEach(function(it){
-var id='mmd-'+seq++;
-mermaid.render(id,it.src).then(function(r){
-if(g!==gen)return;
-it.mount.innerHTML=r.svg;
-if(!it.mount.parentNode)it.pre.parentNode.insertBefore(it.mount,it.pre);
-it.pre.style.display='none';
-},function(){var s=document.getElementById(id)||document.getElementById('d'+id);if(s)s.remove();});
-});}
-render();
-if(mq&&mq.addEventListener)mq.addEventListener('change',render);
-new MutationObserver(render).observe(root,{attributes:true,attributeFilter:['data-theme']});
-})();</script>
-</body>
-</html>

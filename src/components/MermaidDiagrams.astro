@@ -1,0 +1,85 @@
+---
+/**
+ * Draws every `pre.mermaid` inside `.exhibit` as an SVG, coloured from the site's tokens.
+ * Used only by exhibit pages that contain a diagram. Mermaid is pinned and loaded from a
+ * CDN, so it ships no bundle and touches no other page.
+ */
+---
+
+<script is:inline src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"></script>
+<script is:inline>
+  (async function () {
+    if (typeof mermaid === 'undefined') return;
+    var root = document.querySelector('.exhibit');
+    var pres = Array.from(root.querySelectorAll('pre.mermaid'));
+    if (!pres.length) return;
+
+    // Resolve a CSS colour (oklch, var(), calc) to #rrggbb, which Mermaid can parse.
+    var ctx = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+    var probe = document.createElement('span');
+    root.appendChild(probe);
+    function hex(css) {
+      probe.style.color = css;
+      ctx.clearRect(0, 0, 1, 1);
+      ctx.fillStyle = getComputedStyle(probe).color;
+      ctx.fillRect(0, 0, 1, 1);
+      var d = ctx.getImageData(0, 0, 1, 1).data;
+      return '#' + [d[0], d[1], d[2]].map((n) => n.toString(16).padStart(2, '0')).join('');
+    }
+    var c = {
+      page: hex('var(--color-page)'),
+      surface: hex('var(--color-surface)'),
+      ink: hex('var(--color-ink)'),
+      muted: hex('var(--color-muted)'),
+      tint: hex('var(--color-tint)'),
+      human: hex('var(--human)'),
+      'human-wash': hex('var(--human-wash)'),
+      check: hex('var(--check)'),
+      'check-wash': hex('var(--check-wash)'),
+      gate: hex('var(--color-accent)'),
+      'gate-wash': hex('var(--color-accent-wash)'),
+    };
+    probe.remove();
+
+    // Text measured with a fallback font is the usual cause of clipped labels.
+    if (document.fonts && document.fonts.ready) await document.fonts.ready;
+
+    var font = getComputedStyle(document.body).fontFamily;
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      // Plain SVG text, not HTML inside <foreignObject>: Safari clips the latter.
+      htmlLabels: false,
+      flowchart: { htmlLabels: false, useMaxWidth: false, wrappingWidth: 240, padding: 12 },
+      themeVariables: {
+        fontFamily: font,
+        fontSize: '15px',
+        background: c.page,
+        mainBkg: c.surface,
+        primaryColor: c.surface,
+        primaryTextColor: c.ink,
+        primaryBorderColor: c.tint,
+        nodeBorder: c.tint,
+        lineColor: c.muted,
+        textColor: c.ink,
+        edgeLabelBackground: c.page,
+      },
+    });
+
+    for (var i = 0; i < pres.length; i++) {
+      var pre = pres[i];
+      var src = pre.textContent.replace(/\{\{([a-z-]+)\}\}/g, (m, k) => c[k] || m);
+      try {
+        var out = await mermaid.render('exhibit-mmd-' + i, src);
+        var mount = document.createElement('div');
+        mount.className = 'mermaid-diagram';
+        mount.innerHTML = out.svg;
+        pre.replaceWith(mount);
+      } catch (e) {
+        var stray = document.getElementById('dexhibit-mmd-' + i);
+        if (stray) stray.remove();
+      }
+    }
+  })();
+</script>

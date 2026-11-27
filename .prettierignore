@@ -7,5 +7,5 @@ package-lock.json
 src/content/blog/
 src/content/projects/
 
-# Exhibits are standalone pages published verbatim; reformatting could change Mermaid source.
-public/exhibits/
+# Exhibit fragments: reformatting could change their Mermaid source.
+src/exhibits/

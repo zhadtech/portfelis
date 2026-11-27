@@ -1,6 +1,6 @@
 ---
 /**
- * Draws every `pre.mermaid` inside `.exhibit` as an SVG, coloured from the site's tokens.
+ * Draws every `pre.diagram` (Mermaid source) inside `.exhibit` as an SVG, coloured from the site's tokens.
  * Used only by exhibit pages that contain a diagram. Mermaid is pinned and loaded from a
  * CDN, so it ships no bundle and touches no other page.
  */
@@ -10,8 +10,11 @@
 <script is:inline>
   (async function () {
     if (typeof mermaid === 'undefined') return;
+    // Before any await: otherwise Mermaid's own load-time pass renders the raw source,
+    // `{{placeholders}}` and all, and replaces each block with "Syntax error in text".
+    mermaid.initialize({ startOnLoad: false });
     var root = document.querySelector('.exhibit');
-    var pres = Array.from(root.querySelectorAll('pre.mermaid'));
+    var pres = Array.from(root.querySelectorAll('pre.diagram'));
     if (!pres.length) return;
 
     // Resolve a CSS colour (oklch, var(), calc) to #rrggbb, which Mermaid can parse.

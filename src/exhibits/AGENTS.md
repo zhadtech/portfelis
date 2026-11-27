@@ -16,7 +16,9 @@ description) is in `src/content/exhibits.json`, keyed by this file name without 
   never use the class name `prose` (the site's Markdown style).
 - **Fonts only from site tokens**: `--font-display`, `--font-sans`, `--font-mono`. No
   Google Fonts or other font links.
-- **Diagrams** go in `<pre class="mermaid">`. Write line breaks as `&lt;br/&gt;` (a raw
+- **Diagrams** go in `<pre class="diagram">`, never `class="mermaid"`: Mermaid auto-renders
+  that class on load, before the colour placeholders are filled, and shows "Syntax error
+  in text". Write line breaks as `&lt;br/&gt;` (a raw
   `<br/>` is parsed as HTML and lost). Colour nodes with `classDef` lines that use the
   placeholders `{{human}}`, `{{human-wash}}`, `{{check}}`, `{{check-wash}}`, `{{gate}}`,
   `{{gate-wash}}`, `{{ink}}`, `{{page}}`, `{{surface}}`, `{{muted}}`, `{{tint}}`;

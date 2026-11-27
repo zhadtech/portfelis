@@ -26,7 +26,7 @@ export async function getStaticPaths() {
 const { exhibit } = Astro.props;
 const html = fragments[exhibit.id];
 if (!html) throw new Error(`No fragment at src/exhibits/${exhibit.id}.html`);
-const hasDiagrams = html.includes('class="mermaid"');
+const hasDiagrams = html.includes('class="diagram"');
 ---
 
 <BaseLayout title={exhibit.data.title} description={exhibit.data.description}>

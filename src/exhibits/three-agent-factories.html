@@ -67,7 +67,7 @@
   .exhibit .dg { padding: 1.2rem; display: grid; gap: 0.75rem; min-width: 0; }
   .exhibit .dg header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.4rem 1rem; align-items: baseline; }
   .exhibit .dg .scroll { overflow-x: auto; }
-  .exhibit .dg pre.mermaid { margin: 0; background: transparent; min-width: 640px; white-space: pre-wrap; font-size: var(--text-xs); color: var(--color-muted); }
+  .exhibit .dg pre.diagram { margin: 0; background: transparent; min-width: 640px; white-space: pre-wrap; font-size: var(--text-xs); color: var(--color-muted); }
   .exhibit .mermaid-diagram svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
   .exhibit .human-list { font-size: var(--text-sm); margin: 0; padding-left: 1.25rem; display: grid; gap: 0.25rem; list-style: disc; }
   .exhibit .human-list li::marker { color: var(--human); }
@@ -160,7 +160,7 @@
 
   <article class="dg">
     <header><h3 class="ser-a">v1 · 13 roles behind phase gates</h3><span class="mono muted">54 days on one project</span></header>
-    <div class="scroll"><pre class="mermaid">
+    <div class="scroll"><pre class="diagram">
 flowchart TD
   Z(["Human: continue"]):::human --> D["Dispatcher &lt;br/&gt; reads NEXT ACTION, then the plan"]
   D --> PM["project-manager &lt;br/&gt; charter, RAID log, plan"]
@@ -192,7 +192,7 @@ flowchart TD
 
   <article class="dg">
     <header><h3 class="ser-b">v2 · software_factory lean team</h3><span class="mono muted">12 days on the same project</span></header>
-    <div class="scroll"><pre class="mermaid">
+    <div class="scroll"><pre class="diagram">
 flowchart TD
   Z(["Human: continue, or a new request"]):::human --> T["team dispatcher &lt;br/&gt; does no role work"]
   T --> Q{"step already queued?"}
@@ -229,7 +229,7 @@ flowchart TD
 
   <article class="dg">
     <header><h3 class="ser-c">pstack · Lauren Tan's pipeline</h3><span class="mono muted">from her pstack guide and a Nov 2026 talk</span></header>
-    <div class="scroll"><pre class="mermaid">
+    <div class="scroll"><pre class="diagram">
 flowchart TD
   HG(["Human: goal + a finish condition that can pass or fail &lt;br/&gt; or approves a figure-it-out plan"]):::human --> PM["/poteto-mode &lt;br/&gt; matches 1 of 22 playbooks"]
   SL["Slack reports · Sentry alerts"] --> TR["triage automation &lt;br/&gt; can stop the line"]

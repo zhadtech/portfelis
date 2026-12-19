@@ -438,6 +438,13 @@ deinit`) reproduces the fresh-clone state exactly and is the honest test;
   those tokens, waits for fonts, and draws labels as SVG text. This supersedes the
   "one-hue exception" in the entry above: the only exception left is the Mermaid script.
 
+- **2026-12-20** — The "Three agent factories" exhibit moved to the blog as a first-person
+  post, `2026-12-20-what-a-13-agent-team-taught-me` in portfelis-blog. As an exhibit it
+  compared frameworks but said nothing about what was learned. The fragment is in git
+  history (210bdbf). The catalogue is now empty, so the Exhibits tab is hidden until there is another one.
+  All earlier posts are `draft: true`, so the Blog lead no longer says "AI news, collected
+  automatically", and its link to Writing shows only when Writing has a post.
+
 ## Open questions
 
 None outstanding.

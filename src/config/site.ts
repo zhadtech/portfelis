@@ -40,13 +40,13 @@ export const site = {
 
 /**
  * The header tabs, in order. Home is hidden on phones, where the logo does its job.
- * Exhibits are standalone interactive pages; Blog is the posts. Writing (`kind: research`)
- * still builds and is linked from Home, but has no tab.
+ * Blog is the posts. Writing (`kind: research`) still builds and is linked from Home, but
+ * has no tab. Exhibits has no tab while its catalogue is empty; to restore it, add
+ * `{ label: 'Exhibits', path: '/exhibits', icon: 'presentation' }`.
  */
 export const nav: readonly NavItem[] = [
   { label: 'Home', path: '/', icon: 'house' },
   { label: 'Work', path: '/projects', icon: 'briefcase' },
-  { label: 'Exhibits', path: '/exhibits', icon: 'presentation' },
   { label: 'Blog', path: '/blog', icon: 'newspaper' },
   { label: 'Contact', path: '/contact', icon: 'mail' },
 ];

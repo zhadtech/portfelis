@@ -5,9 +5,7 @@ Each file is the body of one exhibit page: HTML plus one `<style>` block, no `<h
 so it gets the site header, fonts and palette. Its catalogue entry (title, date, tags,
 description) is in `src/content/exhibits.json`, keyed by this file name without `.html`.
 
-| File | What it does |
-| --- | --- |
-| `three-agent-factories.html` | Three agent workflows compared by where trust sits and when a human acts: method cards, measured numbers, three Mermaid flows, an oversight matrix, the shifts, and a ladder of next steps. |
+No exhibits at the moment. When you add one, list it here in a `File | What it does` table.
 
 ## Rules
 
